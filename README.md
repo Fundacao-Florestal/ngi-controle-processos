@@ -22,3 +22,8 @@ Colunas do CSV: linha, sei, orgao, gerencia, unidade, assunto, entrada, prazo, f
 - Data limite = data de entrada + prazo em dias. Atendido = finalização preenchida.
 - Etapas: área/nota técnica, validação (NGI), finalização (DE), concluído.
 - Os cálculos usam a data do dia em que a página é aberta.
+
+## Atualização automática
+
+Todos os dias, por volta das 18h (horário de Brasília), uma tarefa agendada lê a planilha no SharePoint, roda `tools/build.py` e publica `index.html` e `processos.csv` novos neste repositório.
+Para gerar manualmente: `python3 tools/build.py planilha.xlsx .`

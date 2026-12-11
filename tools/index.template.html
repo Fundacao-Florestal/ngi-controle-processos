@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Acompanhamento de prazos - Controle de processos 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+:root{--cds-gap-sm:6px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-gap-xl:28px;--cds-pad-lg:16px;--cds-radius:10px;--cds-font-size-body:14px;--cds-font-size-caption:12px;--cds-font-size-heading:16px;--cds-font-size-title:26px;--cds-font-weight-medium:500;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif}
+body{margin:0;background:#eef4ef}
+.dash-select{font:inherit;font-size:var(--cds-font-size-body);padding:6px 10px;border:1px solid #d5e0d8;border-radius:8px;background:#fff;max-width:100%}
+.ap{--color-fg:#1f2a24;--color-fg-muted:#5f6b64;--color-bg:#f6faf6;--color-panel:#ffffff;--color-border-line:#e1eae3;--color-ok:#2a7a4b;--color-warn:#b36b00;--color-bad:#c0392b;--cds-text-secondary:#46544c;--cds-surface-popover:#ffffff;--cds-border:#d5e0d8;--cds-chart-axis:#cfd9d2;--cds-chart-reference:#8a948d;--cds-shadow-popover:0 4px 14px rgba(30,60,40,.15);font-family:var(--font-anthropic-sans);color:var(--color-fg);background:var(--color-bg);max-width:1100px;margin:0 auto;padding:24px 20px;border-radius:12px;font-size:var(--cds-font-size-body)}
+.ap .card{box-shadow:0 1px 3px rgba(30,60,40,.06)}
+.ap th{background:#f0f6f1}
+.ap tbody tr:hover td{background:#f7fbf8}
+.ap h1{color:#1f5c3a}
+.ap .tabs{display:flex;gap:8px;margin:0 0 var(--cds-gap-lg);flex-wrap:wrap}
+.ap .tab{font:inherit;font-size:var(--cds-font-size-body);padding:8px 16px;border:1px solid var(--color-border-line);border-radius:999px;background:#fff;color:var(--color-fg-muted);cursor:pointer}
+.ap .tab.on{background:#1f5c3a;border-color:#1f5c3a;color:#fff}
+.ap .empty{padding:var(--cds-pad-lg);background:#fff;border:1px dashed var(--color-border-line);border-radius:var(--cds-radius);color:var(--color-fg-muted)}
+.ap h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 4px}
+.ap h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.ap .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-md)}
+.ap .take{font-size:var(--cds-font-size-body);margin:0 0 var(--cds-gap-lg);line-height:1.5}
+.ap .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-lg)}
+.ap .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.ap .kl{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ap .kv{font-family:var(--font-anthropic-serif);font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums;margin:4px 0}
+.ap .kn{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ap .bad{color:var(--color-bad)} .ap .ok{color:var(--color-ok)} .ap .warn{color:var(--color-warn)}
+.ap .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-lg)}
+.ap .ch{position:relative;min-height:220px;width:100%}
+.ap .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);color:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);padding:4px 8px;border-radius:6px;white-space:nowrap;z-index:5}
+.ap .tw{overflow-x:auto;margin-bottom:var(--cds-gap-lg)}
+.ap table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.ap th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);border-bottom:1px solid var(--color-border-line);padding:6px 8px;white-space:nowrap}
+.ap td{border-bottom:1px solid var(--color-border-line);padding:6px 8px;vertical-align:top}
+.ap td.n,.ap th.n{text-align:right}
+.ap .lim{max-height:520px;overflow-y:auto}
+.ap .note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:6px}
+.ap section{margin-bottom:var(--cds-gap-xl)}
+@media print{.ap .lim{max-height:none}}
+</style>
+</head>
+<body>
+<div class="ap">
+<h1 id="titulo">Acompanhamento de prazos: controle de processos 2026</h1>
+<p class="sub" id="posicao">Posição em <span data-draw="hoje">—</span>. Fonte: planilha CONTROLE DE PROCESSOS - 2026, cópia de __DATA__.</p>
+<div class="tabs" role="tablist"><button class="tab on" id="tab-geral" role="tab" data-tab="geral">Visão geral</button><button class="tab" id="tab-hoje" role="tab" data-tab="hoje">Vencem hoje (<span data-draw="tab_n">—</span>)</button><button class="tab" id="tab-5d" role="tab" data-tab="5d">Vencem em até 5 dias (<span data-draw="tab_n5">—</span>)</button><button class="tab" id="tab-ngi" role="tab" data-tab="ngi">Monitoramento NGI (<span data-draw="tab_ngi">—</span>)</button><button class="tab" id="tab-de" role="tab" data-tab="de">Aguardando finalização DE (<span data-draw="tab_de">—</span>)</button></div>
+
+<div id="p-geral">
+<p class="take" id="resumo">Hoje há <b data-draw="t_venc">—</b> expedientes vencidos e <b data-draw="t_ate5">—</b> vencem hoje ou em até 5 dias. Entre os <b data-draw="t_novos">—</b> que entraram nos últimos 30 dias, <b data-draw="t_nv">—</b> já estouraram o prazo.</p>
+<section id="cartoes">
+<div class="grid">
+<div class="card"><div class="kl">Em aberto</div><div class="kv" data-draw="k_abertos">—</div><div class="kn">de <span data-draw="k_total">—</span> cadastrados</div></div>
+<div class="card"><div class="kl">Vencidos</div><div class="kv bad" data-draw="k_vencidos">—</div><div class="kn">meta: zerar. Atraso médio <span data-draw="k_atrasomedio">—</span> dias</div></div>
+<div class="card"><div class="kl">Vencem hoje ou em até 5 dias</div><div class="kv warn" data-draw="k_ate5">—</div><div class="kn">agir primeiro nestes</div></div>
+<div class="card"><div class="kl">Novos já vencidos</div><div class="kv" data-draw="k_novos_venc">—</div><div class="kn">meta: nenhum. Novos: entrada nos últimos 30 dias</div></div>
+<div class="card"><div class="kl">Respondidos no prazo</div><div class="kv" data-draw="k_pct">—</div><div class="kn">meta sugerida: 90%. Tempo médio <span data-draw="k_tempo">—</span> dias</div></div>
+</div>
+</section>
+<section id="tempos">
+<h2>Quanto tempo cada etapa está levando</h2>
+<p class="sub">Tempo médio dos casos já concluídos em cada etapa e situação atual dos que estão parados nela. Em vermelho, a etapa mais demorada.</p>
+<div class="grid" id="g-tempos"><div style="display:contents" data-draw="cards_tempos"></div></div>
+<div class="note">Etapa 1: entrada até a data da nota técnica. Etapa 2: nota técnica até a data da validação (Despacho NGI). Etapa 3: validação até o retorno ao órgão. Só entram casos com as duas datas preenchidas; as etapas 2 e 3 têm poucos casos com data registrada.</div>
+</section>
+<section id="atrasados">
+<h2>Os atrasados</h2>
+<p class="sub">Quanto tempo passou do prazo e em que etapa cada vencido está parado.</p>
+<div class="cols">
+<div class="card"><h2>Vencidos por tempo de atraso</h2><div class="ch" data-draw="ch_faixas"></div></div>
+<div class="card"><h2>Onde os vencidos estão parados</h2><div class="ch" data-draw="ch_etapas"></div></div>
+</div>
+</section>
+<section id="melhoria">
+<h2>Indicadores de melhoria</h2>
+<p class="sub">Por mês em que o órgão recebeu a resposta. Só entram respostas com data de entrada, prazo e data de retorno válidos.</p>
+<div class="cols">
+<div class="card"><h2>Respondidos no prazo (%)</h2><div class="ch" data-draw="ch_pct"></div><div class="note">Linha tracejada: meta sugerida de 90%.</div></div>
+<div class="card"><h2>Tempo médio de resposta (dias)</h2><div class="ch" data-draw="ch_tempo"></div></div>
+<div class="card"><h2>Entradas do mês sem atraso (%)</h2><div class="ch" data-draw="ch_sem"></div><div class="note">Entradas do mês que não venceram em aberto nem foram respondidas fora do prazo. Meses recentes ainda têm processos em curso.</div></div>
+</div>
+</section>
+<section id="gerencias">
+<h2>Por gerência, diretoria ou núcleo</h2>
+<div class="tw"><table><thead><tr><th>Gerência</th><th class="n">Em aberto</th><th class="n">Vencidos</th><th class="n">Até 5 dias</th><th class="n">Maior atraso (dias)</th><th class="n">% no prazo</th><th class="n">Tempo médio (dias)</th></tr></thead><tbody data-draw="tb_ger"></tbody></table></div>
+</section>
+<section id="plano">
+<h2>Plano de ataque</h2>
+<p class="sub">Vencidos do maior para o menor atraso, precedidos pelos que vencem em até 5 dias.</p>
+<p><select class="dash-select" id="filtro-ger" data-draw="sel_ger" aria-label="Filtrar por gerência"></select></p>
+<div class="tw lim"><table><thead><tr><th>Situação</th><th class="n">Dias</th><th>Gerência</th><th>Unidade</th><th>Órgão</th><th>SEI</th><th>Assunto</th><th>Data limite</th><th>Etapa</th></tr></thead><tbody data-draw="tb_lista"></tbody></table></div>
+<div class="note">Os vencidos são classificados pela data limite (entrada + prazo) contra a data de hoje. Quem não tem data de entrada ou prazo fica fora dos cálculos de prazo: ver pendências na planilha.</div>
+</section>
+</div>
+
+<div id="p-5d" hidden>
+<section id="cinco">
+<h2>Vencem em até 5 dias</h2>
+<p class="sub">Expedientes em aberto com data limite entre hoje e os próximos 5 dias, do mais próximo ao mais distante.</p>
+<div class="tw lim"><table><thead><tr><th class="n">Vence em</th><th>Data limite</th><th>Gerência</th><th>Unidade</th><th>Órgão</th><th>SEI</th><th>Assunto</th><th>Etapa</th></tr></thead><tbody data-draw="tb_5d"></tbody></table></div>
+</section>
+</div>
+
+<div id="p-ngi" hidden>
+<section id="ngi">
+<h2>Monitoramento no NGI</h2>
+<p class="sub">Expedientes com nota técnica da área, aguardando validação (Despacho NGI), do mais antigo ao mais recente na fila.</p>
+<div class="grid">
+<div class="card"><div class="kl">Aguardando validação no NGI</div><div class="kv" data-draw="n_abertos">—</div><div class="kn">expedientes na fila</div></div>
+<div class="card"><div class="kl">Já vencidos na fila</div><div class="kv bad" data-draw="n_venc">—</div><div class="kn">prazo estourou com o NGI</div></div>
+<div class="card"><div class="kl">Tempo médio na fila</div><div class="kv warn" data-draw="n_media">—</div><div class="kn">dias desde a nota técnica. Maior: <span data-draw="n_maior">—</span> dias</div></div>
+<div class="card"><div class="kl">Tempo médio de validação</div><div class="kv" data-draw="n_hist">—</div><div class="kn">dias, em <span data-draw="n_histn">—</span> casos já validados</div></div>
+</div>
+<div class="tw lim"><table><thead><tr><th class="n">Dias no NGI</th><th>Situação</th><th>Nota técnica em</th><th>Gerência</th><th>Unidade</th><th>Órgão</th><th>SEI</th><th>Assunto</th><th>Observações</th></tr></thead><tbody data-draw="tb_ngi"></tbody></table></div>
+<div class="note">Dias no NGI contam da data da nota técnica até hoje. Expedientes sem data da nota técnica aparecem ao final, sem contagem.</div>
+</section>
+</div>
+
+<div id="p-de" hidden>
+<section id="de">
+<h2>Aguardando finalização pela Diretoria Executiva</h2>
+<p class="sub">Expedientes já validados pelo NGI (Despacho NGI), aguardando a finalização pela DE, do mais antigo ao mais recente na fila.</p>
+<div class="grid">
+<div class="card"><div class="kl">Aguardando a DE</div><div class="kv" data-draw="d_abertos">—</div><div class="kn">expedientes na fila</div></div>
+<div class="card"><div class="kl">Já vencidos na fila</div><div class="kv bad" data-draw="d_venc">—</div><div class="kn">prazo estourou com a DE</div></div>
+<div class="card"><div class="kl">Tempo médio na fila</div><div class="kv warn" data-draw="d_media">—</div><div class="kn">dias desde a validação. Maior: <span data-draw="d_maior">—</span> dias</div></div>
+<div class="card"><div class="kl">Tempo médio de finalização</div><div class="kv" data-draw="d_hist">—</div><div class="kn">dias, em <span data-draw="d_histn">—</span> casos já finalizados</div></div>
+</div>
+<div class="tw lim"><table><thead><tr><th class="n">Dias na DE</th><th>Situação</th><th>Validado em</th><th>Gerência</th><th>Unidade</th><th>Órgão</th><th>SEI</th><th>Assunto</th><th>Observações</th></tr></thead><tbody data-draw="tb_de"></tbody></table></div>
+<div class="note">Dias na DE contam da data da validação até hoje. Expedientes sem data da validação aparecem ao final, sem contagem.</div>
+</section>
+</div>
+
+<div id="p-hoje" hidden>
+<section id="hoje">
+<h2>Vencem hoje</h2>
+<p class="sub">Expedientes cuja data limite é hoje e que ainda não foram finalizados.</p>
+<div class="empty" id="hoje-vazio" hidden>Nenhum expediente vence hoje.</div>
+<div class="tw"><table><thead><tr><th>Gerência</th><th>Unidade</th><th>Órgão</th><th>SEI</th><th>Assunto</th><th>Etapa</th></tr></thead><tbody data-draw="tb_hoje"></tbody></table></div>
+</section>
+</div>
+</div>
+
+<script type="text/csv" id="csv">__CSV__</script>
+<script>
+// Camada mínima que substitui o runtime de painéis: calc, draw, data.
+const DATA={processos:d3.csvParse(document.getElementById('csv').textContent.trim())};
+const dash=(()=>{const calcs={},draws={},cache={};
+ function get(n){if(cache[n])return cache[n];if(DATA[n])return cache[n]={status:'ok',data:DATA[n]};const c=calcs[n];if(!c)return {status:'missing',data:null};return cache[n]={status:'ok',data:c.fn(...c.inputs.map(i=>get(i).data))}}
+ function run(n){document.querySelectorAll('[data-draw="'+n+'"]').forEach(el=>draws[n](el))}
+ return {calc(n,c){calcs[n]=c},data:get,draw(n,fn){if(fn){draws[n]=fn;return}run(n)},setLink(){},runAll(){Object.keys(draws).forEach(run)}};
+})();
+__JS__
+dash.runAll();
+let _rt;window.addEventListener('resize',()=>{clearTimeout(_rt);_rt=setTimeout(()=>dash.runAll(),200)});
+</script>
+</body>
+</html>
