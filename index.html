@@ -749,7 +749,7 @@ body{margin:0;background:#eef4ef}
 604,262.00007822/2026-04,MPSP,GM,APA Várzea do Rio Tietê,"Apurar possível intervenção irregular, com movimentação de terra e aterro, em Zona de Vida Silvestre da APA Várzea do Rio Tietê, em Suzano/SP, e os da",2026-11-10,20,0,,0,0,,
 605,262.00008854/2026-19,MPSP,GM,PE Alberto Lofgren,requisitadas informações acerca da execução do Plano de Manejo do Parque Estadual Alberto Löfgren (PEAL).,2026-11-02,30,0,,0,0,,
 606,262.00002058/2026-72,DPU,DPLAN/NUPS,PETAR,Regularidade do Processo de Concessão da Visitação Pública ao Parque Estadual Turístico do Alto Ribeira (PETAR),2026-11-17,15,0,,0,0,,
-607,139.00067047/2026-07,DER,DPLAN/Setor de Gestão Fundiária,PE Águas da Billings,Administração do Parque Estadual Águas da Billings,2026-11-17,15,0,,1,0,,
+607,139.00067047/2026-07,DER,DPLAN/Setor de Gestão Fundiária,PE Águas da Billings,Administração do Parque Estadual Águas da Billings,2026-11-17,15,0,,1,0,2026-12-04,
 608,023.00074550/2026-53,PGE/PCAI,GLN,PESM São Sebastião,"Parque e a área objeto da demanda de usucapião,",2026-11-24,15,1,2026-12-04,1,1,2026-11-19,2026-12-02
 609,020.00012639/2026-19,ALESP,GM,PE Jaraguá,"manutenção e melhorias nas estruturas de madeira da trilha de acesso ao Pico do Jaraguá,",2026-11-23,10,0,,0,0,,
 610,001.00010186/2026,Câmara Municipal da Estância de Cananéia,GLS,,RESTRITO,2026-11-13,20,0,,1,0,2026-11-30,
@@ -1048,9 +1048,6 @@ dash.draw('tab_de',el=>{const d=ok('de_kpis');txt(el,d?fN(d[0].abertos):'—')})
 dash.draw('tb_5d',tb=>{const d=ok('cinco_lista');tb.replaceChildren();if(!d)return;d.forEach(r=>{const tr=document.createElement('tr');const c=cell(tr,r.dias===0?'hoje':fN(r.dias)+' d','n');c.classList.add(r.dias===0?'bad':'warn');cell(tr,fD(r.limite));cell(tr,r.gerencia||'—');cell(tr,r.unidade||'—');cell(tr,r.orgao||'—');cell(tr,r.sei||'—');cell(tr,r.assunto||'—');cell(tr,r.etapa);tb.appendChild(tr)})});
 ['ngi','de'].forEach(k=>dash.draw('tb_'+k,tb=>{const d=ok(k+'_lista');tb.replaceChildren();if(!d)return;d.forEach(r=>{const tr=document.createElement('tr');cell(tr,r.parado==null?'—':fN(r.parado),'n');const c=cell(tr,r.situacao);if(r.situacao.startsWith('Vencido'))c.classList.add('bad');cell(tr,fD(r.data)||'—');cell(tr,r.gerencia||'—');cell(tr,r.unidade||'—');cell(tr,r.orgao||'—');cell(tr,r.sei||'—');cell(tr,r.assunto||'—');cell(tr,r.obs||'—');tb.appendChild(tr)})}));
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.tab;['geral','hoje','5d','ngi','de'].forEach(k=>{const el=document.getElementById('p-'+k);if(el)el.hidden=t!==k});document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b?'true':'false')});if(t==='geral')dash.runAll()}));
-
-dash.runAll();
-let _rt;window.addEventListener('resize',()=>{clearTimeout(_rt);_rt=setTimeout(()=>dash.runAll(),200)});
 (function(){
 const norm=s=>(s||'').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function key(t){t=(t||'').trim();if(!t||t==='—')return [1,0,''];
@@ -1090,9 +1087,13 @@ function setup(table){
 function init(){document.querySelectorAll('table').forEach(setup)}
 init();setTimeout(init,500);
 })();
+
 ;(function(){[['k_abertos','geral','plano'],['k_vencidos','geral','plano'],['k_ate5','5d'],['k_novos_venc','geral','plano'],['k_pct','geral','melhoria'],['n_abertos','ngi'],['n_venc','ngi'],['d_abertos','de'],['d_venc','de']].forEach(function(a){var s=document.querySelector('[data-draw="'+a[0]+'"]');var el=s&&s.closest('.card');if(!el)return;el.style.cursor='pointer';el.tabIndex=0;el.setAttribute('role','button');el.title='Clique para ver a listagem';
 var go=function(){var b=document.getElementById('tab-'+a[1]);if(b)b.click();if(a[2])setTimeout(function(){var x=document.getElementById(a[2]);if(x)x.scrollIntoView({behavior:'smooth',block:'start'})},50);else window.scrollTo({top:0,behavior:'smooth'})};
 el.addEventListener('click',go);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})})();
+
+dash.runAll();
+let _rt;window.addEventListener('resize',()=>{clearTimeout(_rt);_rt=setTimeout(()=>dash.runAll(),200)});
 </script>
 </body>
 </html>
