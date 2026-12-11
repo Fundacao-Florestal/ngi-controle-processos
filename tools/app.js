@@ -169,3 +169,7 @@ function setup(table){
 function init(){document.querySelectorAll('table').forEach(setup)}
 init();setTimeout(init,500);
 })();
+
+;(function(){[['k_abertos','geral','plano'],['k_vencidos','geral','plano'],['k_ate5','5d'],['k_novos_venc','geral','plano'],['k_pct','geral','melhoria'],['n_abertos','ngi'],['n_venc','ngi'],['d_abertos','de'],['d_venc','de']].forEach(function(a){var s=document.querySelector('[data-draw="'+a[0]+'"]');var el=s&&s.closest('.card');if(!el)return;el.style.cursor='pointer';el.tabIndex=0;el.setAttribute('role','button');el.title='Clique para ver a listagem';
+var go=function(){var b=document.getElementById('tab-'+a[1]);if(b)b.click();if(a[2])setTimeout(function(){var x=document.getElementById(a[2]);if(x)x.scrollIntoView({behavior:'smooth',block:'start'})},50);else window.scrollTo({top:0,behavior:'smooth'})};
+el.addEventListener('click',go);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})})();
