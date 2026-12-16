@@ -53,7 +53,37 @@ body{margin:0;background:#eef4ef}
 .ap .note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:6px}
 .ap section{margin-bottom:var(--cds-gap-xl)}
 @media print{.ap .lim{max-height:none}}
-.st-c{background:#fdf0f4;border-color:#f0c9d6}.st-c .who{color:#a02b55}.st-g{background:#fdf1ea;border-color:#f3cfba}.st-g .who{color:#b0501f}.st-p{border:2px dashed #c9962b!important;font-weight:500}.st-s{background:#efeaf6;border-color:#d3c8e6}.st-s .who{color:#5b3f8c}</style>
+.st-c{background:#fdf0f4;border-color:#f0c9d6}.st-c .who{color:#a02b55}.st-g{background:#fdf1ea;border-color:#f3cfba}.st-g .who{color:#b0501f}.st-p{border:2px dashed #c9962b!important;font-weight:500}.st-s{background:#efeaf6;border-color:#d3c8e6}.st-s .who{color:#5b3f8c}/* visual moderno */
+.ap{background:linear-gradient(180deg,#eef6f0 0,#f7faf8 320px);padding:28px 24px;border-radius:20px}
+.ap h1{font-family:var(--font-anthropic-sans);font-weight:700;letter-spacing:-.02em;color:#14452b;font-size:28px}
+.ap h2{font-weight:650;letter-spacing:-.01em;color:#14452b;font-size:20px}
+.ap .sub{color:#6b776f}
+.ap .tabs{position:sticky;top:0;z-index:20;padding:10px;margin:0 -4px 20px;background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border:1px solid rgba(200,216,205,.7);border-radius:16px;box-shadow:0 6px 20px rgba(20,69,43,.07);gap:6px}
+.ap .tab{border:0;background:transparent;border-radius:11px;padding:8px 14px;font-weight:500;color:#52605a;transition:background .15s,color .15s,transform .15s}
+.ap .tab:hover{background:#e8f1ea;color:#14452b}
+.ap .tab.on{background:linear-gradient(135deg,#1f6b43,#2f8f5b);color:#fff;box-shadow:0 4px 12px rgba(31,107,67,.35)}
+.ap .card{border:1px solid #e4ece6;border-radius:16px;box-shadow:0 2px 10px rgba(20,69,43,.05);transition:box-shadow .18s,transform .18s}
+.ap .grid .card{position:relative;overflow:hidden;padding-top:20px}
+.ap .grid .card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,#2f8f5b,#8cc9a2)}
+.ap .grid .card:has(.bad)::before{background:linear-gradient(90deg,#c0392b,#f0a79f)}
+.ap .grid .card:has(.warn)::before{background:linear-gradient(90deg,#d98a1b,#f3cf94)}
+.ap [data-go],.ap .card[role=button],.ap .card[tabindex]{cursor:pointer}
+.ap .grid .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,69,43,.13)}
+.ap .kv{font-family:var(--font-anthropic-sans);font-weight:700;font-size:34px;letter-spacing:-.02em}
+.ap .kl{text-transform:uppercase;letter-spacing:.05em;font-size:11px;font-weight:600}
+.ap .tw{border:1px solid #e4ece6;border-radius:14px;background:#fff;box-shadow:0 2px 10px rgba(20,69,43,.04)}
+.ap table{border-collapse:separate;border-spacing:0}
+.ap th{position:sticky;top:0;background:#f1f7f3;color:#40504a;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:1px solid #dde8e0}
+.ap td{padding:9px 12px;border-bottom:1px solid #eef3ef}
+.ap tbody tr:nth-child(even) td{background:#fafcfa}
+.ap tbody tr:hover td{background:#eef7f1}
+.ap td.bad{font-weight:600}
+.ap input[type=search],.ap .dash-select{border-radius:10px!important;border:1px solid #d6e2d9!important;background:#fff;box-shadow:inset 0 1px 2px rgba(20,69,43,.04);padding:8px 12px!important}
+.ap input[type=search]:focus,.ap .dash-select:focus{outline:2px solid #8cc9a2;outline-offset:1px}
+.ap .st{border-radius:12px;box-shadow:0 1px 4px rgba(20,69,43,.06)}
+.ap .who{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:10px;display:block;margin-bottom:2px}
+
+</style>
 </head>
 <body>
 <div class="ap">
