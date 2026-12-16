@@ -102,7 +102,7 @@ body{margin:0;background:#eef4ef}
 <body>
 <div class="ap">
 <header class="hd"><div class="hd-top"><div class="hd-t"><div class="eyebrow">Núcleo de Governança Institucional · Fundação Florestal</div><h1 id="titulo">Controle de processos</h1><p class="hd-sub" id="posicao">Fonte: planilha CONTROLE DE PROCESSOS - 2026 (aba Órgãos de controle) · posição de __DATA__ · NGI, Fundação Florestal</p></div><div class="hd-act"><span class="hd-pill"><i></i><span data-draw="pill">—</span></span><button type="button" class="hd-btn" id="btn-atu">Atualizar dados</button><button type="button" class="hd-btn" id="btn-exp">Exportar dados</button></div></div>
-<div class="tabs" role="tablist"><button class="tab on" id="tab-geral" role="tab" data-tab="geral">Visão geral</button><button class="tab" id="tab-hoje" role="tab" data-tab="hoje">Vencem hoje (<span data-draw="tab_n">—</span>)</button><button class="tab" id="tab-5d" role="tab" data-tab="5d">Vencem em até 5 dias (<span data-draw="tab_n5">—</span>)</button><button class="tab" id="tab-ngi" role="tab" data-tab="ngi">Monitoramento NGI (<span data-draw="tab_ngi">—</span>)</button><button class="tab" id="tab-de" role="tab" data-tab="de">Aguardando finalização DE (<span data-draw="tab_de">—</span>)</button><button class="tab" id="tab-venc" role="tab" data-tab="venc">Vencidos (<span data-draw="tab_venc">—</span>)</button><button class="tab" id="tab-vsem" role="tab" data-tab="vsem">Vencidos esta semana (<span data-draw="tab_vsem">—</span>)</button><button class="tab" id="tab-sem" role="tab" data-tab="sem">Resultados semanais</button><button class="tab" id="tab-fluxos" role="tab" data-tab="fluxos">Fluxos</button></div></header>
+<div class="tabs" role="tablist"><button class="tab on" id="tab-geral" role="tab" data-tab="geral">Visão geral</button><button class="tab" id="tab-hoje" role="tab" data-tab="hoje">Vencem hoje (<span data-draw="tab_n">—</span>)</button><button class="tab" id="tab-5d" role="tab" data-tab="5d">Vencem em até 5 dias (<span data-draw="tab_n5">—</span>)</button><button class="tab" id="tab-ngi" role="tab" data-tab="ngi">Monitoramento NGI (<span data-draw="tab_ngi">—</span>)</button><button class="tab" id="tab-de" role="tab" data-tab="de">Aguardando finalização DE (<span data-draw="tab_de">—</span>)</button><button class="tab" id="tab-venc" role="tab" data-tab="venc">Vencidos (<span data-draw="tab_venc">—</span>)</button><button class="tab" id="tab-vsem" role="tab" data-tab="vsem">Vencidos esta semana (<span data-draw="tab_vsem">—</span>)</button><button class="tab" id="tab-sem" role="tab" data-tab="sem">Resultados semanais</button><button class="tab" id="tab-todos" role="tab" data-tab="todos">Todos (<span data-draw="tab_todos">—</span>)</button><button class="tab" id="tab-fluxos" role="tab" data-tab="fluxos">Fluxos</button></div></header>
 
 <div id="p-geral">
 <p class="take" id="resumo">Hoje há <b data-draw="t_venc">—</b> expedientes vencidos e <b data-draw="t_ate5">—</b> vencem hoje ou em até 5 dias. Entre os <b data-draw="t_novos">—</b> que entraram nos últimos 30 dias, <b data-draw="t_nv">—</b> já estouraram o prazo.</p>
@@ -194,6 +194,13 @@ body{margin:0;background:#eef4ef}
 <h2>Vencidos</h2>
 <p class="sub">Todos os expedientes com prazo vencido, do maior para o menor atraso. Filtre por gerência, diretoria ou núcleo e clique nos títulos para ordenar.</p>
 <div class="tw lim"><table><thead><tr><th class="n">Dias de atraso</th><th>Gerência</th><th>Unidade</th><th>Órgão</th><th>SEI</th><th>Assunto</th><th>Data limite</th><th>Etapa</th></tr></thead><tbody data-draw="tb_venc"></tbody></table></div>
+</section>
+</div>
+<div id="p-todos" hidden>
+<section id="todos">
+<h2>Todos os processos</h2>
+<p class="sub">Todos os expedientes da planilha, em aberto ou atendidos, do mais recente ao mais antigo. Use a busca para localizar um processo pelo número do SEI (pode digitar só uma parte), unidade ou assunto.</p>
+<div class="tw lim"><table><thead><tr><th>Situação</th><th>Gerência</th><th>Unidade</th><th>Órgão</th><th>SEI</th><th>Assunto</th><th>Entrada</th><th>Data limite</th><th>Etapa</th></tr></thead><tbody data-draw="tb_todos"></tbody></table></div>
 </section>
 </div>
 <div id="p-vsem" hidden>
