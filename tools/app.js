@@ -199,10 +199,11 @@ function setup(table){
  const tb=table.tBodies[0],ths=[...table.tHead.rows[0].cells];if(!tb||table.dataset.enh)return;table.dataset.enh=1;
  const wrap=table.closest('.tw');const gi=ths.findIndex(t=>/ger[eê]ncia/i.test(t.textContent));
  const hasOwnSel=!!(wrap&&wrap.previousElementSibling&&wrap.previousElementSibling.querySelector&&wrap.previousElementSibling.querySelector('select'));
- let sortCol=-1,asc=true,fg='',q='';
+ let sortCol=-1,asc=true,fg='',q='';let fu='';const ui=ths.findIndex(t=>/^unidade/i.test(t.textContent.trim()));
  const bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px';
  let sel=null;
  if(gi>=0&&!hasOwnSel&&tb.dataset.draw!=='tb_ger'){sel=document.createElement('select');sel.className='dash-select';sel.setAttribute('aria-label','Filtrar por gerência ou setor');sel.onchange=()=>{fg=sel.value;apply()};bar.appendChild(sel);}
+ let usel=null;if(table.hasAttribute('data-uc')&&ui>=0){usel=document.createElement('select');usel.className='dash-select';usel.setAttribute('aria-label','Filtrar por UC ou unidade');usel.onchange=()=>{fu=usel.value;apply()};bar.appendChild(usel);}
  const inp=document.createElement('input');inp.type='search';inp.placeholder='Buscar por SEI, unidade, assunto…';inp.setAttribute('aria-label','Buscar');inp.style.cssText='font:inherit;font-size:13px;padding:6px 10px;border:1px solid #d5e0d8;border-radius:8px;min-width:240px';inp.oninput=()=>{q=norm(inp.value);apply()};bar.appendChild(inp);
  const cnt=document.createElement('span');cnt.style.cssText='font-size:12px;color:#5f6b64';bar.appendChild(cnt);
  wrap.parentNode.insertBefore(bar,wrap);
@@ -212,8 +213,9 @@ function setup(table){
   const rows=[...tb.rows];
   if(sel){const cur=sel.value;const vals=[...new Set(rows.map(r=>r.cells[gi]&&r.cells[gi].textContent.trim()).filter(v=>v&&v!=='—'))].sort((a,b)=>a.localeCompare(b,'pt'));
    if(sel.dataset.sig!==vals.join('|')){sel.dataset.sig=vals.join('|');sel.replaceChildren(new Option('Todas as gerências / setores',''),...vals.map(v=>new Option(v,v)));sel.value=vals.includes(cur)?cur:'';fg=sel.value;}}
+  if(usel){const cur=usel.value;const vals=[...new Set(rows.filter(r=>!fg||(gi>=0&&r.cells[gi].textContent.trim()===fg)).map(r=>r.cells[ui]&&r.cells[ui].textContent.trim()).filter(v=>v&&v!=='—'))].sort((a,b)=>a.localeCompare(b,'pt'));const sg=fg+'#'+vals.join('|');if(usel.dataset.sig!==sg){usel.dataset.sig=sg;usel.replaceChildren(new Option('Todas as UCs / unidades',''),...vals.map(v=>new Option(v,v)));usel.value=vals.includes(cur)?cur:'';fu=usel.value;}}
   if(sortCol>=0){rows.sort((a,b)=>{const ka=key(a.cells[sortCol].textContent),kb=key(b.cells[sortCol].textContent);if(ka[0]!==kb[0])return ka[0]-kb[0];const c=cmp(ka,kb);return asc?c:-c});rows.forEach(r=>tb.appendChild(r));}
-  let n=0;rows.forEach(r=>{const g=gi>=0?r.cells[gi].textContent.trim():'';const ok=(!fg||g===fg)&&(!q||norm(r.textContent).includes(q));r.hidden=!ok;if(ok)n++});
+  let n=0;rows.forEach(r=>{const g=gi>=0?r.cells[gi].textContent.trim():'';const ok=(!fg||g===fg)&&(!fu||(ui>=0&&r.cells[ui].textContent.trim()===fu))&&(!q||norm(r.textContent).includes(q));r.hidden=!ok;if(ok)n++});
   ths.forEach((th,i)=>{th.textContent=th.dataset.lab+(i===sortCol?(asc?' ▲':' ▼'):'')});
   cnt.textContent=n+' de '+rows.length;
   setTimeout(()=>{busy=false},0);}
