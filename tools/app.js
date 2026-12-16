@@ -10,7 +10,7 @@ dash.calc('proc',{title:'Expedientes com situação calculada',inputs:['processo
   const dn=D(r.dnt),dv=D(r.dval);const dias=(e!=null&&ret!=null&&ret>=e)?Math.round((ret-e)/DAY):null;
   const np=(dias!=null&&lim!=null)?(ret<=lim?1:0):null;
   const etapa=fin?'Concluído':(String(r.validacao)==='1'?'Aguardando finalização (DE)':(String(r.nt)==='1'?'Aguardando validação (NGI)':'Aguardando área / nota técnica'));
-  return {linha:Number(r.linha),sei:r.sei,orgao:r.orgao,gerencia:r.gerencia,unidade:r.unidade,assunto:r.assunto,status:st,etapa:etapa,limite:iso(lim),atraso:st==='Vencido'?Math.round((T-lim)/DAY):null,dias:dias,noprazo:np,mes_e:ym(e),mes_r:dias!=null?ym(ret):null,novo:(e!=null&&e>=T-30*DAY)?1:0,dnt:iso(dn),dval:iso(dv),obs:r.obs||'',dleft:lim!=null?Math.round((lim-T)/DAY):null,area:(e!=null&&dn!=null&&dn>=e)?Math.round((dn-e)/DAY):null,ngi:(dn!=null&&dv!=null&&dv>=dn)?Math.round((dv-dn)/DAY):null,de:(dv!=null&&ret!=null&&ret>=dv)?Math.round((ret-dv)/DAY):null,parado:fin?null:(etapa==='Aguardando finalização (DE)'?(dv!=null?Math.round((T-dv)/DAY):null):etapa==='Aguardando validação (NGI)'?(dn!=null?Math.round((T-dn)/DAY):null):(e!=null?Math.round((T-e)/DAY):null))};
+  return {linha:Number(r.linha),sei:r.sei,orgao:r.orgao,gerencia:r.gerencia,unidade:r.unidade,assunto:r.assunto,status:st,etapa:etapa,limite:iso(lim),atraso:st==='Vencido'?Math.round((T-lim)/DAY):null,dias:dias,noprazo:np,mes_e:ym(e),mes_r:dias!=null?ym(ret):null,novo:(e!=null&&e>=T-30*DAY)?1:0,dnt:iso(dn),dval:iso(dv),ent:iso(e),ret:iso(ret),fin:fin?1:0,obs:r.obs||'',dleft:lim!=null?Math.round((lim-T)/DAY):null,area:(e!=null&&dn!=null&&dn>=e)?Math.round((dn-e)/DAY):null,ngi:(dn!=null&&dv!=null&&dv>=dn)?Math.round((dv-dn)/DAY):null,de:(dv!=null&&ret!=null&&ret>=dv)?Math.round((ret-dv)/DAY):null,parado:fin?null:(etapa==='Aguardando finalização (DE)'?(dv!=null?Math.round((T-dv)/DAY):null):etapa==='Aguardando validação (NGI)'?(dn!=null?Math.round((T-dn)/DAY):null):(e!=null?Math.round((T-e)/DAY):null))};
  });
 }});
 dash.calc('kpis',{inputs:['proc'],fn:(p)=>{
@@ -129,7 +129,50 @@ dash.draw('tab_ngi',el=>{const d=ok('ngi_kpis');txt(el,d?fN(d[0].abertos):'—')
 dash.draw('tab_de',el=>{const d=ok('de_kpis');txt(el,d?fN(d[0].abertos):'—')});
 dash.draw('tb_5d',tb=>{const d=ok('cinco_lista');tb.replaceChildren();if(!d)return;d.forEach(r=>{const tr=document.createElement('tr');const c=cell(tr,r.dias===0?'hoje':fN(r.dias)+' d','n');c.classList.add(r.dias===0?'bad':'warn');cell(tr,fD(r.limite));cell(tr,r.gerencia||'—');cell(tr,r.unidade||'—');cell(tr,r.orgao||'—');cell(tr,r.sei||'—');cell(tr,r.assunto||'—');cell(tr,r.etapa);tb.appendChild(tr)})});
 ['ngi','de'].forEach(k=>dash.draw('tb_'+k,tb=>{const d=ok(k+'_lista');tb.replaceChildren();if(!d)return;d.forEach(r=>{const tr=document.createElement('tr');cell(tr,r.parado==null?'—':fN(r.parado),'n');const c=cell(tr,r.situacao);if(r.situacao.startsWith('Vencido'))c.classList.add('bad');cell(tr,fD(r.data)||'—');cell(tr,r.gerencia||'—');cell(tr,r.unidade||'—');cell(tr,r.orgao||'—');cell(tr,r.sei||'—');cell(tr,r.assunto||'—');cell(tr,r.obs||'—');tb.appendChild(tr)})}));
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.tab;['geral','hoje','5d','ngi','de'].forEach(k=>{const el=document.getElementById('p-'+k);if(el)el.hidden=t!==k});document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b?'true':'false')});if(t==='geral')dash.runAll()}));
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.tab;['geral','hoje','5d','ngi','de','venc','vsem','sem','fluxos'].forEach(k=>{const el=document.getElementById('p-'+k);if(el)el.hidden=t!==k});document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b?'true':'false')});if(t==='geral')dash.runAll()}));
+
+dash.calc('venc_lista',{title:'Vencidos',inputs:['proc'],fn:(p)=>p.filter(x=>x.status==='Vencido').sort((a,b)=>b.atraso-a.atraso).map(x=>({linha:x.linha,atraso:x.atraso,gerencia:x.gerencia,unidade:x.unidade,orgao:x.orgao,sei:x.sei,assunto:x.assunto,limite:x.limite,etapa:x.etapa}))});
+dash.draw('tab_venc',el=>{const d=ok('kpis');txt(el,d?fN(d[0].vencidos):'—')});
+dash.draw('tb_venc',tb=>{const d=ok('venc_lista');tb.replaceChildren();if(!d)return;d.forEach(r=>{const tr=document.createElement('tr');tr.dataset.key=String(r.linha);const c=cell(tr,'+'+fN(r.atraso),'n');c.classList.add('bad');cell(tr,r.gerencia||'—');cell(tr,r.unidade||'—');cell(tr,r.orgao||'—');cell(tr,r.sei||'—');cell(tr,r.assunto||'—');cell(tr,fD(r.limite));cell(tr,r.etapa);tb.appendChild(tr)})});
+dash.calc('venc_sem_lista',{title:'Vencidos esta semana',inputs:['proc'],fn:(p)=>{
+ const t=new Date();const dow=(t.getDay()+6)%7;const mon=new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()-dow)).toISOString().slice(0,10);
+ return p.filter(x=>x.status==='Vencido'&&x.limite>=mon).sort((a,b)=>a.atraso-b.atraso).map(x=>({linha:x.linha,atraso:x.atraso,limite:x.limite,gerencia:x.gerencia,unidade:x.unidade,orgao:x.orgao,sei:x.sei,assunto:x.assunto,etapa:x.etapa}));
+}});
+dash.draw('tab_vsem',el=>{const g=dash.data('venc_sem_lista');txt(el,g.status==='ok'?fN(g.data.length):'—')});
+dash.draw('tb_vsem',tb=>{const g=dash.data('venc_sem_lista');tb.replaceChildren();if(g.status!=='ok')return;const v=document.getElementById('vsem-vazio');if(v)v.hidden=g.data.length>0;g.data.forEach(r=>{const tr=document.createElement('tr');tr.dataset.key=String(r.linha);const c=cell(tr,'+'+fN(r.atraso),'n');c.classList.add('bad');cell(tr,fD(r.limite));cell(tr,r.gerencia||'—');cell(tr,r.unidade||'—');cell(tr,r.orgao||'—');cell(tr,r.sei||'—');cell(tr,r.assunto||'—');cell(tr,r.etapa);tb.appendChild(tr)})});
+
+dash.calc('semanal',{title:'Resultados semanais',inputs:['proc'],fn:(p)=>{
+ const t=new Date();const T=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());const DAY=864e5;
+ const iso=ms=>new Date(ms).toISOString().slice(0,10);const dm=s=>s.slice(8,10)+'/'+s.slice(5,7);
+ let m=Date.UTC(2026,0,5);const out=[];
+ while(m<=T){const ini=iso(m),e=Math.min(m+6*DAY,T),fim=iso(e),prev=iso(m-DAY);
+  const inW=s=>s&&s>=ini&&s<=fim;
+  const open=(x,d)=>x.ent&&x.ent<=d&&!(x.ret&&x.ret<=d)&&!(x.fin===1&&!x.ret);
+  const ab=p.filter(x=>open(x,fim));const vc=ab.filter(x=>x.limite&&x.limite<fim).length;
+  const ab0=p.filter(x=>open(x,prev));const v0=ab0.filter(x=>x.limite&&x.limite<prev).length;
+  const rs=p.filter(x=>inW(x.ret));const val=rs.filter(x=>x.limite&&x.ent&&x.ret>=x.ent);
+  const tm=rs.filter(x=>x.ent&&x.ret>=x.ent).map(x=>Math.round((Date.parse(x.ret)-Date.parse(x.ent))/DAY));
+  out.push({ini:ini,semana:dm(ini)+' a '+dm(fim)+(m+6*DAY>T?' (em curso)':''),entradas:p.filter(x=>inW(x.ent)).length,resp:rs.length,pct:val.length?val.filter(x=>x.ret<=x.limite).length/val.length:null,tempo:tm.length?Math.round(tm.reduce((a,b)=>a+b,0)/tm.length):null,valid:p.filter(x=>inW(x.dval)).length,abertos:ab.length,venc:vc,var:vc-v0});
+  m+=7*DAY}
+ return out.reverse();
+}});
+dash.draw('tb_sem',tb=>{const d=ok('semanal');tb.replaceChildren();if(!d)return;d.forEach(r=>{const tr=document.createElement('tr');tr.dataset.key=r.ini;cell(tr,r.semana);cell(tr,fN(r.entradas),'n');cell(tr,fN(r.resp),'n');const c=cell(tr,r.pct==null?'—':fP(r.pct),'n');if(r.pct!=null)c.classList.add(r.pct>=0.9?'ok':(r.pct<0.5?'bad':'warn'));cell(tr,r.tempo==null?'—':fN(r.tempo),'n');cell(tr,fN(r.valid),'n');cell(tr,fN(r.abertos),'n');const v=cell(tr,fN(r.venc),'n');if(r.venc>0)v.classList.add('bad');const vr=cell(tr,(r.var>0?'+':'')+fN(r.var),'n');vr.classList.add(r.var>0?'bad':(r.var<0?'ok':'warn'));tb.appendChild(tr)})});
+function semBars(el,rows,keys,colors,aria){
+ const W=Math.max(el.clientWidth,300),H=230,m={l:34,r:8,t:12,b:34};el.replaceChildren();
+ const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label',aria);
+ const x0=d3.scaleBand().domain(rows.map(r=>r.ini)).range([m.l,W-m.r]).padding(0.2);
+ const x1=d3.scaleBand().domain(keys).range([0,x0.bandwidth()]).padding(0.05);
+ const y=d3.scaleLinear().domain([0,d3.max(rows,r=>d3.max(keys,k=>r[k]))||1]).nice().range([H-m.b,m.t]);
+ svg.append('g').attr('transform','translate('+m.l+',0)').call(d3.axisLeft(y).ticks(5)).selectAll('text').style('fill','var(--cds-text-secondary)').style('font-size','11px');
+ const step=Math.ceil(rows.length/8);
+ svg.append('g').attr('transform','translate(0,'+(H-m.b)+')').call(d3.axisBottom(x0).tickValues(rows.filter((r,i)=>i%step===0).map(r=>r.ini)).tickFormat(s=>s.slice(8,10)+'/'+s.slice(5,7))).selectAll('text').style('fill','var(--cds-text-secondary)').style('font-size','11px');
+ svg.selectAll('.domain,.tick line').style('stroke','var(--cds-chart-axis)');
+ const g=svg.selectAll('g.w').data(rows).join('g').attr('class','w').attr('transform',r=>'translate('+x0(r.ini)+',0)');
+ keys.forEach((k,i)=>{g.append('rect').attr('x',x1(k)).attr('width',x1.bandwidth()).attr('y',r=>y(r[k])).attr('height',r=>y(0)-y(r[k])).style('fill',colors[i]).on('mousemove',(ev,r)=>showTip(el,ev,r.semana+': '+fN(r[k])+(keys.length>1?(k==='resp'?' respondidos':' entradas'):' vencidos'))).on('mouseleave',()=>hideTip(el))});
+ tipFor(el);
+}
+dash.draw('ch_semv',el=>{const d=ok('semanal');if(!d){el.replaceChildren();return}semBars(el,[...d].reverse(),['venc'],['#c0392b'],'Vencidos no fim de cada semana')});
+dash.draw('ch_semr',el=>{const d=ok('semanal');if(!d){el.replaceChildren();return}semBars(el,[...d].reverse(),['entradas','resp'],['#b8c2bb','#3f9163'],'Entradas e respostas por semana')});
 (function(){
 const norm=s=>(s||'').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function key(t){t=(t||'').trim();if(!t||t==='—')return [1,0,''];
@@ -164,12 +207,13 @@ function setup(table){
   ths.forEach((th,i)=>{th.textContent=th.dataset.lab+(i===sortCol?(asc?' ▲':' ▼'):'')});
   cnt.textContent=n+' de '+rows.length;
   setTimeout(()=>{busy=false},0);}
- new MutationObserver(()=>{if(!busy)apply()}).observe(tb,{childList:true});
- apply();}
+ let lastSig='';const sigf=()=>tb.rows.length+':'+[...tb.rows].reduce((s,r)=>s+r.textContent.length,0);
+ new MutationObserver(()=>{if(!busy){lastSig=sigf();apply()}else{const s=sigf();if(s!==lastSig)setTimeout(()=>{lastSig=sigf();apply()},10)}}).observe(tb,{childList:true});
+ apply();lastSig=sigf();}
 function init(){document.querySelectorAll('table').forEach(setup)}
 init();setTimeout(init,500);
 })();
 
-;(function(){[['k_abertos','geral','plano'],['k_vencidos','geral','plano'],['k_ate5','5d'],['k_novos_venc','geral','plano'],['k_pct','geral','melhoria'],['n_abertos','ngi'],['n_venc','ngi'],['d_abertos','de'],['d_venc','de']].forEach(function(a){var s=document.querySelector('[data-draw="'+a[0]+'"]');var el=s&&s.closest('.card');if(!el)return;el.style.cursor='pointer';el.tabIndex=0;el.setAttribute('role','button');el.title='Clique para ver a listagem';
+;(function(){[['k_abertos','geral','plano'],['k_vencidos','venc'],['k_ate5','5d'],['k_novos_venc','venc'],['k_pct','geral','melhoria'],['n_abertos','ngi'],['n_venc','ngi'],['d_abertos','de'],['d_venc','de']].forEach(function(a){var s=document.querySelector('[data-draw="'+a[0]+'"]');var el=s&&s.closest('.card');if(!el)return;el.style.cursor='pointer';el.tabIndex=0;el.setAttribute('role','button');el.title='Clique para ver a listagem';
 var go=function(){var b=document.getElementById('tab-'+a[1]);if(b)b.click();if(a[2])setTimeout(function(){var x=document.getElementById(a[2]);if(x)x.scrollIntoView({behavior:'smooth',block:'start'})},50);else window.scrollTo({top:0,behavior:'smooth'})};
 el.addEventListener('click',go);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})})();
