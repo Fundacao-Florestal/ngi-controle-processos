@@ -83,13 +83,26 @@ body{margin:0;background:#eef4ef}
 .ap .st{border-radius:12px;box-shadow:0 1px 4px rgba(20,69,43,.06)}
 .ap .who{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:10px;display:block;margin-bottom:2px}
 
+.ap .hd{background:linear-gradient(120deg,#1f4d33 0%,#2d6544 55%,#4a8a62 100%);border-radius:24px;padding:28px 32px 22px;margin:0 0 22px;color:#fff;box-shadow:0 12px 30px rgba(20,69,43,.25)}
+.ap .hd-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.ap .eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#cfe5d6;margin:0 0 8px}
+.ap .hd h1{color:#fff;font-size:40px;line-height:1.05;margin:0 0 10px}
+.ap .hd-sub{color:#d6e8dc;font-size:14px;margin:0;max-width:640px}
+.ap .hd-act{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ap .hd-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:13px;color:#fff}
+.ap .hd-pill i{width:12px;height:12px;border-radius:50%;background:#7fdca0;display:inline-block;box-shadow:0 0 0 3px rgba(127,220,160,.3)}
+.ap .hd-btn{font:inherit;font-weight:600;font-size:15px;padding:11px 22px;border:0;border-radius:999px;background:#fff;color:#1f5c3a;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.18);transition:transform .15s}
+.ap .hd-btn:hover{transform:translateY(-2px)}
+.ap .hd .tabs{position:static;margin:22px 0 0;padding:6px;background:rgba(0,0,0,.2);border:0;box-shadow:none;backdrop-filter:none;border-radius:20px}
+.ap .hd .tab{color:#d6e8dc}
+.ap .hd .tab:hover{background:rgba(255,255,255,.12);color:#fff}
+.ap .hd .tab.on{background:#fff;color:#1f5c3a;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 </style>
 </head>
 <body>
 <div class="ap">
-<h1 id="titulo">Acompanhamento de prazos: controle de processos 2026</h1>
-<p class="sub" id="posicao">Posição em <span data-draw="hoje">—</span>. Fonte: planilha CONTROLE DE PROCESSOS - 2026, cópia de __DATA__.</p>
-<div class="tabs" role="tablist"><button class="tab on" id="tab-geral" role="tab" data-tab="geral">Visão geral</button><button class="tab" id="tab-hoje" role="tab" data-tab="hoje">Vencem hoje (<span data-draw="tab_n">—</span>)</button><button class="tab" id="tab-5d" role="tab" data-tab="5d">Vencem em até 5 dias (<span data-draw="tab_n5">—</span>)</button><button class="tab" id="tab-ngi" role="tab" data-tab="ngi">Monitoramento NGI (<span data-draw="tab_ngi">—</span>)</button><button class="tab" id="tab-de" role="tab" data-tab="de">Aguardando finalização DE (<span data-draw="tab_de">—</span>)</button><button class="tab" id="tab-venc" role="tab" data-tab="venc">Vencidos (<span data-draw="tab_venc">—</span>)</button><button class="tab" id="tab-vsem" role="tab" data-tab="vsem">Vencidos esta semana (<span data-draw="tab_vsem">—</span>)</button><button class="tab" id="tab-sem" role="tab" data-tab="sem">Resultados semanais</button><button class="tab" id="tab-fluxos" role="tab" data-tab="fluxos">Fluxos</button></div>
+<header class="hd"><div class="hd-top"><div class="hd-t"><div class="eyebrow">Núcleo de Governança Institucional · Fundação Florestal</div><h1 id="titulo">Controle de processos</h1><p class="hd-sub" id="posicao">Fonte: planilha CONTROLE DE PROCESSOS - 2026 (aba Órgãos de controle) · posição de __DATA__ · NGI, Fundação Florestal</p></div><div class="hd-act"><span class="hd-pill"><i></i><span data-draw="pill">—</span></span><button type="button" class="hd-btn" id="btn-atu">Atualizar dados</button><button type="button" class="hd-btn" id="btn-exp">Exportar dados</button></div></div>
+<div class="tabs" role="tablist"><button class="tab on" id="tab-geral" role="tab" data-tab="geral">Visão geral</button><button class="tab" id="tab-hoje" role="tab" data-tab="hoje">Vencem hoje (<span data-draw="tab_n">—</span>)</button><button class="tab" id="tab-5d" role="tab" data-tab="5d">Vencem em até 5 dias (<span data-draw="tab_n5">—</span>)</button><button class="tab" id="tab-ngi" role="tab" data-tab="ngi">Monitoramento NGI (<span data-draw="tab_ngi">—</span>)</button><button class="tab" id="tab-de" role="tab" data-tab="de">Aguardando finalização DE (<span data-draw="tab_de">—</span>)</button><button class="tab" id="tab-venc" role="tab" data-tab="venc">Vencidos (<span data-draw="tab_venc">—</span>)</button><button class="tab" id="tab-vsem" role="tab" data-tab="vsem">Vencidos esta semana (<span data-draw="tab_vsem">—</span>)</button><button class="tab" id="tab-sem" role="tab" data-tab="sem">Resultados semanais</button><button class="tab" id="tab-fluxos" role="tab" data-tab="fluxos">Fluxos</button></div></header>
 
 <div id="p-geral">
 <p class="take" id="resumo">Hoje há <b data-draw="t_venc">—</b> expedientes vencidos e <b data-draw="t_ate5">—</b> vencem hoje ou em até 5 dias. Entre os <b data-draw="t_novos">—</b> que entraram nos últimos 30 dias, <b data-draw="t_nv">—</b> já estouraram o prazo.</p>

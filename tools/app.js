@@ -48,6 +48,13 @@ const ok=n=>{const g=dash.data(n);return g.status==='ok'&&g.data&&g.data.length?
 const txt=(el,s)=>{el.textContent=s};
 const cell=(tr,v,cls)=>{const td=document.createElement('td');if(cls)td.className=cls;td.textContent=v;tr.appendChild(td);return td};
 dash.draw('hoje',el=>{txt(el,d3.timeFormat('%d/%m/%Y')(new Date()))});
+dash.draw('pill',el=>{const d=ok('proc');txt(el,'Atualizado às '+d3.timeFormat('%H:%M:%S')(new Date())+' · '+(d?d.length:'—')+' expedientes')});
+document.getElementById('btn-atu').addEventListener('click',()=>{location.reload()});
+document.getElementById('btn-exp').addEventListener('click',()=>{const d=ok('proc');if(!d)return;
+ const cols=['linha','sei','orgao','gerencia','unidade','assunto','status','etapa','limite','atraso','dias','ent','ret'];
+ const q=v=>{v=v==null?'':String(v);return /[",;\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const csv='\ufeff'+cols.join(';')+'\n'+d.map(r=>cols.map(c=>q(r[c])).join(';')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='controle-processos-'+d3.timeFormat('%Y-%m-%d')(new Date())+'.csv';document.body.appendChild(a);a.click();a.remove()});
 const KS={t_venc:'vencidos',t_ate5:'ate5',t_novos:'novos',t_nv:'novos_venc',k_abertos:'abertos',k_total:'total',k_vencidos:'vencidos',k_atrasomedio:'atrasomedio',k_ate5:'ate5',k_novos_venc:'novos_venc',k_pct:'pct',k_tempo:'tempo'};
 Object.keys(KS).forEach(name=>{dash.draw(name,el=>{const d=ok('kpis');if(!d){txt(el,'—');return}const v=d[0][KS[name]];txt(el,v==null?'—':(KS[name]==='pct'?fP(v):fN(v)));
  if(name==='k_novos_venc'){el.classList.toggle('bad',v>0);el.classList.toggle('ok',v===0)}
