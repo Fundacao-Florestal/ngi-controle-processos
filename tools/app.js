@@ -203,7 +203,7 @@ function setup(table){
  const bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px';
  let sel=null;
  if(gi>=0&&!hasOwnSel&&tb.dataset.draw!=='tb_ger'){sel=document.createElement('select');sel.className='dash-select';sel.setAttribute('aria-label','Filtrar por gerência ou setor');sel.onchange=()=>{fg=sel.value;apply()};bar.appendChild(sel);}
- let usel=null;if(table.hasAttribute('data-uc')&&ui>=0){usel=document.createElement('select');usel.className='dash-select';usel.setAttribute('aria-label','Filtrar por UC ou unidade');usel.onchange=()=>{fu=usel.value;apply()};bar.appendChild(usel);}
+ let usel=null;if(ui>=0){usel=document.createElement('select');usel.className='dash-select';usel.setAttribute('aria-label','Filtrar por UC ou unidade');usel.onchange=()=>{fu=usel.value;apply()};bar.appendChild(usel);}
  const inp=document.createElement('input');inp.type='search';inp.placeholder='Buscar por SEI, unidade, assunto…';inp.setAttribute('aria-label','Buscar');inp.style.cssText='font:inherit;font-size:13px;padding:6px 10px;border:1px solid #d5e0d8;border-radius:8px;min-width:240px';inp.oninput=()=>{q=norm(inp.value);apply()};bar.appendChild(inp);
  const cnt=document.createElement('span');cnt.style.cssText='font-size:12px;color:#5f6b64';bar.appendChild(cnt);
  wrap.parentNode.insertBefore(bar,wrap);
