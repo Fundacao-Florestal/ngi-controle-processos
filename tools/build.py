@@ -25,16 +25,34 @@ def pd(x):
             except ValueError: return None
     return None
 
+
+def _cabecalho(ws):
+    h = [str(c or '').upper().replace('\n', ' ') for c in next(ws.iter_rows(min_row=2, max_row=2, values_only=True))]
+    def col(*chaves, fora=()):
+        for i, t in enumerate(h):
+            if all(k in t for k in chaves) and not any(e in t for e in fora): return i
+        raise SystemExit('Abortado: coluna não encontrada na planilha: ' + ' '.join(chaves))
+    return h, col
+
 iso = lambda x: x.strftime('%Y-%m-%d') if x else ''
 cab = ['linha','sei','orgao','gerencia','unidade','assunto','entrada','prazo','final','retorno','nt','validacao','dnt','dval']
 out = io.StringIO(); w = csv.writer(out, lineterminator='\n'); w.writerow(cab)
-n = 0
+hdr, col = _cabecalho(ws)
+iSEI, iORG, iGER, iUNI, iASS = col('SEI'), col('MPSP/TJ'), col('GERÊNCIA'), col('UNIDADE'), col('ASSUNTO')
+iENT, iPRZ, iFIN, iRET = col('DATA DE ENTRADA'), col('PRAZO (DIAS)'), col('FINALIZA'), col('RETORNO')
+iNT, iDNT, iVAL, iDVAL = col('RESPOSTA'), col('DATA DA NOTA'), col('VALIDA', fora=('DATA',)), col('DATA DA VALIDA')
+iSTA = col('STATUS')
+n = 0; fin = 0; sta = 0
 for i, r in enumerate(ws.iter_rows(min_row=3, values_only=True), start=3):
-    if not r[1]: continue
+    if not r[iSEI]: continue
     n += 1
-    w.writerow([i, cl(r[1]), cl(r[2]), cl(r[5]), cl(r[6]), str(cl(r[4]))[:150], iso(pd(r[7])),
-                r[8] if isinstance(r[8], (int, float)) else '', 1 if cl(r[17]) else 0, iso(pd(r[18])),
-                1 if cl(r[13]) else 0, 1 if cl(r[15]) else 0, iso(pd(r[14])), iso(pd(r[16]))])
+    f = 1 if cl(r[iFIN]) else 0; fin += f
+    if str(r[iSTA] or '').strip().lower() == 'atendido': sta += 1
+    w.writerow([i, cl(r[iSEI]), cl(r[iORG]), cl(r[iGER]), cl(r[iUNI]), str(cl(r[iASS]))[:150], iso(pd(r[iENT])),
+                r[iPRZ] if isinstance(r[iPRZ], (int, float)) else '', f, iso(pd(r[iRET])),
+                1 if cl(r[iNT]) else 0, 1 if cl(r[iVAL]) else 0, iso(pd(r[iDNT])), iso(pd(r[iDVAL]))])
+if sta and abs(fin - sta) > max(10, 0.1 * sta):
+    sys.exit(f'Abortado: {fin} expedientes finalizados pela coluna FINALIZAÇÃO, mas {sta} com status Atendido. Provável mudança de colunas na planilha. Nada foi gerado.')
 if n < 500:
     sys.exit(f'Abortado: apenas {n} linhas lidas (esperado mais de 500). Nada foi gerado.')
 csv_txt = out.getvalue()
